@@ -1,5 +1,3 @@
-##TEST
-
 despesas = {}
 
 while True:
@@ -35,7 +33,7 @@ while True:
         try:
             valor = float(input("Digite o valor da despesa: ").replace(',', '.'))
         except ValueError:
-            print("Valor inválido. Digite um número.")
+            print("Valor inválido. Digite um númeroo.")
             continue
         
         if categoria in despesas:
@@ -60,6 +58,8 @@ while True:
             percentual = (subtotal / total) * 100 if total > 0 else 0
             print(f"{categoria.capitalize()}: Mzn{subtotal:.2f} ({percentual:.1f}%)")
             print("Transacoes")
+            for i, valor in enumerate(valores):
+                print(f" {i} - Mzn{valor:.2f}")
     elif escolha == "3":
         if not despesas:
             print("Nenhuma despesa encontrada.")
