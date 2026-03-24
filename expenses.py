@@ -8,9 +8,28 @@ while True:
     print("4 - Sair")
     
     escolha = input("Escolha uma opção: ").strip()
+
     if escolha == "1":
-        categoria = input("Digite a categoria da despesa: ").lower().strip()
-        
+        if despesas:
+            print("\nCategorias existentes:")
+            for i, cat in enumerate(despesas.keys()):
+                print(f"{i} - {cat}")
+            print(f"{len(despesas)} - Criar nova categoria")
+            
+            try:
+                opcao = int(input("Escolha uma categoria pelo número: "))
+                if opcao == len(despesas):
+                    categoria = input("Digite o nome da nova categoria: ").lower().strip()
+                elif 0 <= opcao < len(despesas):
+                    categoria = list(despesas.keys())[opcao]
+                else:
+                    print("Opção inválida. Voltando ao menu principal.")
+                    continue
+            except ValueError:
+                print("Entrada inválida. Voltando ao menu principal.")
+                continue
+        else:
+            categoria = input("Digite a categoria da despesa: ").lower().strip()
         try:
             valor = float(input("Digite o valor da despesa: ").replace(',', '.'))
         except ValueError:
@@ -23,6 +42,7 @@ while True:
             despesas[categoria] = [valor]
         
         print(f"Despesa de Mzn{valor:.2f} adicionada na categoria '{categoria}'.")
+
     elif escolha == "2":
         if not despesas:
             print("Nenhuma despesa registrada.")
@@ -77,6 +97,5 @@ while True:
     elif escolha == "4":
         print("Saindo do programa...")
         break
-
     else:
         print("Opção inválida, tente novamente.")
