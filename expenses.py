@@ -27,16 +27,13 @@ while True:
             continue
 
         data = datetime.now().strftime("%Y-%m-%d")
-
         conta["saldo"] += valor
-
         conta["transacoes"].append({
             "tipo": "credito",
             "categoria": "deposito",
             "valor": valor,
             "data": data
         })
-
         print(f"Depósito de Mzn{valor:.2f} realizado com sucesso.")
 
     elif escolha == "2":
@@ -45,43 +42,56 @@ while True:
         print("2 - Débito (saída)")
 
         tipo_input = input("Escolha: ").strip()
-
         if tipo_input not in ["1", "2"]:
             print("Tipo inválido.")
             continue
 
-        categoria = input("Categoria: ").lower().strip()
+        tipo = "credito" if tipo_input == "1" else "debito"
 
-        try:
-            valor = float(input("Valor: ").replace(',', '.'))
-        except ValueError:
-            print("Valor inválido.")
-            continue
+        while True:
+            print(f"\n=== Nova transação ({tipo.upper()}) ===")
+            print("1 - Adicionar transação")
+            print("2 - Voltar ao menu principal")
 
-        if valor <= 0:
-            print("O valor deve ser maior que zero.")
-            continue
+            sub_escolha = input("Escolha: ").strip()
 
-        data = datetime.now().strftime("%Y-%m-%d")
+            if sub_escolha == "2":
+                break
 
-        if tipo_input == "1":
-            conta["saldo"] += valor
-            tipo = "credito"
-        else:
-            if valor > conta["saldo"]:
-                print("Saldo insuficiente.")
+            if sub_escolha != "1":
+                print("Opção inválida.")
                 continue
-            conta["saldo"] -= valor
-            tipo = "debito"
 
-        conta["transacoes"].append({
-            "tipo": tipo,
-            "categoria": categoria,
-            "valor": valor,
-            "data": data
-        })
+            categoria = input("Categoria: ").lower().strip()
 
-        print("Transação registrada com sucesso.")
+            try:
+                valor = float(input("Valor: ").replace(',', '.'))
+            except ValueError:
+                print("Valor inválido.")
+                continue
+
+            if valor <= 0:
+                print("O valor deve ser maior que zero.")
+                continue
+
+            data = datetime.now().strftime("%Y-%m-%d")
+
+            if tipo == "credito":
+                conta["saldo"] += valor
+            else:
+                if valor > conta["saldo"]:
+                    print("Saldo insuficiente.")
+                    continue
+                conta["saldo"] -= valor
+
+            conta["transacoes"].append({
+                "tipo": tipo,
+                "categoria": categoria,
+                "valor": valor,
+                "data": data
+            })
+
+            print("Transação registrada com sucesso.")
 
     elif escolha == "3":
         if not conta["transacoes"]:
@@ -103,15 +113,23 @@ while True:
         mes = input("Digite o mês (YYYY-MM): ").strip()
 
         total_gastos = 0
+        total_entradas = 0
 
         for t in conta["transacoes"]:
-            if t["tipo"] == "debito" and t["data"].startswith(mes):
-                total_gastos += t["valor"]
+            if t["data"].startswith(mes):
+                if t["tipo"] == "debito":
+                    total_gastos += t["valor"]
+                else:
+                    total_entradas += t["valor"]
 
-        print(f"Gasto total no mês: Mzn{total_gastos:.2f}")
+        print(f"\nResumo do mês {mes}:")
+        print(f"Total de entradas: Mzn{total_entradas:.2f}")
+        print(f"Total de saídas: Mzn{total_gastos:.2f}")
+        print(f"Saldo no mês: Mzn{total_entradas - total_gastos:.2f}")
 
     elif escolha == "5":
         print("Saindo do sistema...")
         break
+
     else:
         print("Opção inválida. Tente novamente.")
