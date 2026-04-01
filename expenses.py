@@ -10,7 +10,8 @@ while True:
     print("1 - Depositar dinheiro")
     print("2 - Nova transação")
     print("3 - Ver extrato")
-    print("4 - Sair")
+    print("4 - Ver resumo por categoria")
+    print("5 - Sair")
 
     escolha = input("Escolha uma opção: ").strip()
 
@@ -105,6 +106,42 @@ while True:
         print(f"\nSaldo atual: Mzn{conta['saldo']:.2f}")
 
     elif escolha == "4":
+        if not conta["transacoes"]:
+            print("Nenhuma transação registrada.")
+            continue
+
+        resumo = {}
+
+        for t in conta["transacoes"]:
+            if t["tipo"] == "debito":
+                categoria = t["categoria"]
+                valor = t["valor"]
+
+                if categoria in resumo:
+                    resumo[categoria] += valor
+                else:           
+                    resumo[categoria] = valor
+
+                if not resumo:
+                    print("Nenhum gasto encontrado")
+                    continue
+
+                print("\n=== Resumo de Gastos por Categoria ===")
+                for categoria, valor in resumo.items():
+                    print(f"{categoria}: Mzn{valor:.2f}")
+
+        resumo = {}
+        for t in conta["transacoes"]:
+            cat = t["categoria"]
+            if cat not in resumo:
+                resumo[cat] = {"credito": 0.0, "debito": 0.0}
+            resumo[cat][t["tipo"]] += t["valor"]
+
+        print("\n=== Resumo por Categoria ===")
+        for cat, valores in resumo.items():
+            print(f"{cat}: +Mzn{valores['credito']:.2f} / -Mzn{valores['debito']:.2f}")
+
+    elif escolha == "5":
         print("Saindo do sistema...")
         break
 
