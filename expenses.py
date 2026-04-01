@@ -10,8 +10,7 @@ while True:
     print("1 - Depositar dinheiro")
     print("2 - Nova transação")
     print("3 - Ver extrato")
-    print("4 - Ver resumo mensal")
-    print("5 - Sair")
+    print("4 - Sair")
 
     escolha = input("Escolha uma opção: ").strip()
 
@@ -38,8 +37,8 @@ while True:
 
     elif escolha == "2":
         print("\nTipo de transação:")
-        print("1 - Crédito (entrada)")
-        print("2 - Débito (saída)")
+        print("1 - Crédito")
+        print("2 - Débito")
 
         tipo_input = input("Escolha: ").strip()
         if tipo_input not in ["1", "2"]:
@@ -106,28 +105,6 @@ while True:
         print(f"\nSaldo atual: Mzn{conta['saldo']:.2f}")
 
     elif escolha == "4":
-        if not conta["transacoes"]:
-            print("Nenhuma transação registrada.")
-            continue
-
-        mes = input("Digite o mês (YYYY-MM): ").strip()
-
-        total_gastos = 0
-        total_entradas = 0
-
-        for t in conta["transacoes"]:
-            if t["data"].startswith(mes):
-                if t["tipo"] == "debito":
-                    total_gastos += t["valor"]
-                else:
-                    total_entradas += t["valor"]
-
-        print(f"\nResumo do mês {mes}:")
-        print(f"Total de entradas: Mzn{total_entradas:.2f}")
-        print(f"Total de saídas: Mzn{total_gastos:.2f}")
-        print(f"Saldo no mês: Mzn{total_entradas - total_gastos:.2f}")
-
-    elif escolha == "5":
         print("Saindo do sistema...")
         break
 
