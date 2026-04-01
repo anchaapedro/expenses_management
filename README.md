@@ -1,25 +1,22 @@
+# Sistema Bancário Simples
 
-A simple command-line interface (CLI) application developed in Python to track, view, and manage expenses by category.
+Este é um programa em Python que simula um sistema bancário básico, permitindo ao usuário gerenciar saldo e transações.
 
----
+## Funcionalidades
 
-## 📌 Features
+1. **Depositar dinheiro**: Permite adicionar crédito à conta.
+2. **Nova transação**: Permite registrar entradas (créditos) ou saídas (débitos) com categoria e valor. É possível registrar várias transações seguidas sem sair da categoria.
+3. **Ver extrato**: Mostra todas as transações realizadas, com data, categoria, tipo e valor, além do saldo atual.
+4. **Ver resumo mensal**: Exibe o total de entradas, saídas e saldo de um mês específico.
+5. **Sair**: Encerra o programa.
 
-- ➕ Add expenses by category  
-- 📊 View total and per-category summary  
-- 🗑️ Remove specific expenses  
-- 📂 Automatic organization by categories  
-- 📈 Calculate percentage of total spending  
+## Como usar
 
----
+1. Abra o arquivo `expenses.py` em um ambiente Python 3.
+2. Execute o programa.
+3. Siga as instruções do menu para registrar depósitos, transações e visualizar extratos e resumos mensais.
 
-## 🧠 Programming Concepts Used
+## Observações
 
-This project was built for **practical Python learning**, including:
-
-- Data structures (Dictionaries and Lists)  
-- Control structures (`if`, `elif`, `else`)  
-- Loops (`while`, `for`)  
-- String manipulation  
-- Error handling (`try/except`)  
-- Built-in functions (`sum`, `enumerate`, `float`)  
+- Valores devem ser positivos e podem ser informados com ponto ou vírgula como separador decimal.
+- Ao registrar uma saída (débito), o programa verifica se há saldo suficiente antes de concluir a transação.
