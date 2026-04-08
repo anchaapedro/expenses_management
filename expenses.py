@@ -5,13 +5,16 @@ conta = {
     "transacoes": []
 }
 
+despesas_fixas = {}
+
 while True:
     print("\n=== Sistema Bancário ===")
     print("1 - Depositar dinheiro")
     print("2 - Nova transação")
     print("3 - Ver extrato")
     print("4 - Ver resumo por categoria")
-    print("5 - Sair")
+    print("5 - Criar despesas fixas")
+    print("6 - Sair")
 
     escolha = input("Escolha uma opção: ").strip()
 
@@ -141,7 +144,18 @@ while True:
         for cat, valores in resumo.items():
             print(f"{cat}: +Mzn{valores['credito']:.2f} / -Mzn{valores['debito']:.2f}")
 
+
     elif escolha == "5":
+        nome = input("Nome da despesa fixa:").lower().strip()
+        try:
+            valor = float(input("Valor da despesa fixa:").replace(',', '.'))
+        except ValueError:
+            print("Valor inválido.")
+            continue
+        despesas_fixas[nome] = valor
+        print(f"Despesa fixa '{nome}' de Mzn{valor:.2f} criada com sucesso.")
+
+    elif escolha == "6":
         print("Saindo do sistema...")
         break
 
