@@ -4,7 +4,7 @@ Este é um programa em Python que simula um sistema bancário básico, permitind
 
 ## Funcionalidades
 
-1. **Depositar dinheiro**: Permite adicionar crédito à conta.
+1. **Depositar dinheiro**: Permite adicionar dinheiro à conta.
 2. **Nova transação**: Permite registrar entradas (créditos) ou saídas (débitos) com categoria e valor. É possível registrar várias transações seguidas sem sair da categoria.
 3. **Ver extrato**: Mostra todas as transações realizadas, com data, categoria, tipo e valor, além do saldo atual.
 4. **Ver resumo mensal**: Exibe o total de entradas, saídas e saldo de um mês específico.
