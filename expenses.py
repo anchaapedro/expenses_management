@@ -19,7 +19,16 @@ while True:
     escolha = input("Escolha uma opção: ").strip()
 
     if escolha == "1":
+        print("\nTipo de deposito:")
+        print("1 - Salário")
+        print("2 - Outro")
         try:
+            tipo_deposito = input("Escolha o tipo de depósito: ").strip()
+            if tipo_deposito == "1":
+                categoria = "salário"
+            else:
+                categoria = "outro"
+                
             valor = float(input("Valor do depósito: ").replace(',', '.'))
         except ValueError:
             print("Valor inválido.")
