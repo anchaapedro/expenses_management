@@ -9,6 +9,7 @@ despesas_fixas = {}
 
 while True:
     print("SISTEMA BANCARIO")
+    print("0 - Ver saldo atual")
     print("1 - Adicionar budget")
     print("2 - Nova transação")
     print("3 - Criar despesa fixa")
@@ -18,7 +19,10 @@ while True:
 
     escolha = input("Escolha uma opção: ").strip()
 
-    if escolha == "1":
+    if escolha == "0":
+        print(f"\nSaldo actual: {conta['saldo']:.2f} Mzn")
+
+    elif escolha == "1":
         print("\nTipo de deposito:")
         print("1 - Salário")
         print("2 - Outro")
@@ -28,7 +32,7 @@ while True:
                 categoria = "salário"
             else:
                 categoria = "outro"
-                
+
             valor = float(input("Valor do depósito: ").replace(',', '.'))
         except ValueError:
             print("Valor inválido.")
