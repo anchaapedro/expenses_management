@@ -8,12 +8,12 @@ conta = {
 despesas_fixas = {}
 
 while True:
-    print("\n=== Sistema Bancário ===")
-    print("1 - Depositar dinheiro")
+    print("SISTEMA BANCARIO")
+    print("1 - Adicionar budget")
     print("2 - Nova transação")
-    print("3 - Ver extrato")
-    print("4 - Ver resumo por categoria")
-    print("5 - Criar despesas fixas")
+    print("3 - Criar despesa fixa")
+    print("4 - Ver extracto")
+    print("5 - Ver resumo por categoria")
     print("6 - Sair")
 
     escolha = input("Escolha uma opção: ").strip()
@@ -60,32 +60,42 @@ while True:
 
             if sub_escolha == "2":
                 break
-
             if sub_escolha != "1":
                 print("Opção inválida.")
                 continue
 
-            categoria = input("Categoria: ").lower().strip()
-
-            try:
-                valor = float(input("Valor: ").replace(',', '.'))
-            except ValueError:
-                print("Valor inválido.")
-                continue
+            if tipo == "debito" and despesas_fixas:
+                print("\nDespesas fixas disponíveis:")
+                for nome, valor_fix in despesas_fixas.items():
+                    print(f"- {nome} (Mzn{valor_fix:.2f})")
+                categoria = input("Deseja associar a uma despesa fixa? (digite o nome ou 'nenhuma'): ").lower().strip()
+                if categoria in despesas_fixas:
+                    valor = despesas_fixas[categoria]
+                else:
+                    categoria = input("Digite a categoria da transação: ").lower().strip()
+                    try:
+                        valor = float(input("Valor da transação: ").replace(',', '.'))
+                    except ValueError:
+                        print("Valor inválido.")
+                        continue
+            else:
+                categoria = input("Digite a categoria da transação: ").lower().strip()
+                try:
+                    valor = float(input("Valor da transação: ").replace(',', '.'))
+                except ValueError:
+                    print("Valor inválido.")
+                    continue
 
             if valor <= 0:
                 print("O valor deve ser maior que zero.")
                 continue
 
-            data = datetime.now().strftime("%Y-%m-%d")
+            if tipo == "debito" and valor > conta["saldo"]:
+                print("Saldo insuficiente.")
+                continue
 
-            if tipo == "credito":
-                conta["saldo"] += valor
-            else:
-                if valor > conta["saldo"]:
-                    print("Saldo insuficiente.")
-                    continue
-                conta["saldo"] -= valor
+            data = datetime.now().strftime("%Y-%m-%d")
+            conta["saldo"] += valor if tipo == "credito" else -valor
 
             conta["transacoes"].append({
                 "tipo": tipo,
@@ -94,70 +104,46 @@ while True:
                 "data": data
             })
 
-            print("Transação registrada com sucesso.")
+            print(f"Transação de Mzn{valor:.2f} registrada com sucesso na categoria '{categoria}'.")
 
     elif escolha == "3":
-        if not conta["transacoes"]:
-            print("Nenhuma transação registrada.")
+        nome = input("Nome da despesa fixa: ").lower().strip()
+        try:
+            valor = float(input("Valor fixo: ").replace(',', '.'))
+        except ValueError:
+            print("Valor inválido.")
             continue
-
-        print("\n=== Extrato ===")
-        for i, t in enumerate(conta["transacoes"]):
-            sinal = "+" if t["tipo"] == "credito" else "-"
-            print(f"{i} | {t['data']} | {t['categoria']} | {sinal}Mzn{t['valor']:.2f}")
-
-        print(f"\nSaldo atual: Mzn{conta['saldo']:.2f}")
+        despesas_fixas[nome] = valor
+        print(f"Despesa fixa '{nome}' registrada com valor Mzn{valor:.2f}.")
 
     elif escolha == "4":
         if not conta["transacoes"]:
             print("Nenhuma transação registrada.")
             continue
-
-        resumo = {}
-
-        for t in conta["transacoes"]:
-            if t["tipo"] == "debito":
-                categoria = t["categoria"]
-                valor = t["valor"]
-
-                if categoria in resumo:
-                    resumo[categoria] += valor
-                else:           
-                    resumo[categoria] = valor
-
-                if not resumo:
-                    print("Nenhum gasto encontrado")
-                    continue
-
-                print("\n=== Resumo de Gastos por Categoria ===")
-                for categoria, valor in resumo.items():
-                    print(f"{categoria}: Mzn{valor:.2f}")
-
-        resumo = {}
-        for t in conta["transacoes"]:
-            cat = t["categoria"]
-            if cat not in resumo:
-                resumo[cat] = {"credito": 0.0, "debito": 0.0}
-            resumo[cat][t["tipo"]] += t["valor"]
-
-        print("\n=== Resumo por Categoria ===")
-        for cat, valores in resumo.items():
-            print(f"{cat}: +Mzn{valores['credito']:.2f} / -Mzn{valores['debito']:.2f}")
-
+        print("\n=== Extrato ===")
+        for i, t in enumerate(conta["transacoes"]):
+            sinal = "+" if t["tipo"] == "credito" else "-"
+            print(f"{i} | {t['data']} | {t['categoria']} | {sinal}Mzn{t['valor']:.2f}")
+        print(f"\nSaldo atual: Mzn{conta['saldo']:.2f}")
 
     elif escolha == "5":
-        nome = input("Nome da despesa fixa:").lower().strip()
-        try:
-            valor = float(input("Valor da despesa fixa:").replace(',', '.'))
-        except ValueError:
-            print("Valor inválido.")
+        if not conta["transacoes"]:
+            print("Nenhuma transação registrada.")
             continue
-        despesas_fixas[nome] = valor
-        print(f"Despesa fixa '{nome}' de Mzn{valor:.2f} criada com sucesso.")
+        resumo = {}
+        for t in conta["transacoes"]:
+            if t["tipo"] == "debito":
+                cat = t["categoria"]
+                resumo[cat] = resumo.get(cat, 0) + t["valor"]
+        if not resumo:
+            print("Nenhum gasto encontrado.")
+            continue
+        print("\n=== Resumo por Categoria ===")
+        for cat, total in resumo.items():
+            print(f"{cat.capitalize()}: Mzn{total:.2f}")
 
     elif escolha == "6":
         print("Saindo do sistema...")
         break
-
     else:
         print("Opção inválida. Tente novamente.")
