@@ -26,15 +26,26 @@ while True:
         print("\nTipo de deposito:")
         print("1 - Salário")
         print("2 - Outro")
+        print("0 - Voltar ao menu principal")
         try:
             tipo_deposito = input("Escolha o tipo de depósito: ").strip()
+
+            if tipo_deposito == "0":
+                continue
+
             if tipo_deposito == "1":
                 categoria = "salário"
             else:
                 categoria = input("Digite a origem do depósito: ").lower().strip()
+
+            if categoria == "0":
+                continue
+
                 if not categoria:
                     print("Outro")
                     continue
+
+            
 
             valor = float(input("Valor do depósito: ").replace(',', '.'))
         except ValueError:
@@ -61,11 +72,11 @@ while True:
         while True:
             print(f"\n=== Nova transação ({tipo.upper()}) ===")
             print("1 - Adicionar transação")
-            print("2 - Voltar ao menu principal")
+            print("0- Voltar ao menu principal")
 
             sub_escolha = input("Escolha: ").strip()
 
-            if sub_escolha == "2":
+            if sub_escolha == "0":
                 break
             if sub_escolha != "1":
                 print("Opção inválida.")
