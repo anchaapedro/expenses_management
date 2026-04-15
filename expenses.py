@@ -31,7 +31,10 @@ while True:
             if tipo_deposito == "1":
                 categoria = "salário"
             else:
-                categoria = "outro"
+                categoria = input("Digite a origem do depósito: ").lower().strip()
+                if not categoria:
+                    print("Outro")
+                    continue
 
             valor = float(input("Valor do depósito: ").replace(',', '.'))
         except ValueError:
@@ -46,23 +49,14 @@ while True:
         conta["saldo"] += valor
         conta["transacoes"].append({
             "tipo": "credito",
-            "categoria": "deposito",
+            "categoria": categoria, 
             "valor": valor,
             "data": data
         })
         print(f"Depósito de Mzn{valor:.2f} realizado com sucesso.")
 
     elif escolha == "2":
-        print("\nTipo de transação:")
-        print("1 - Crédito")
-        print("2 - Débito")
-
-        tipo_input = input("Escolha: ").strip()
-        if tipo_input not in ["1", "2"]:
-            print("Tipo inválido.")
-            continue
-
-        tipo = "credito" if tipo_input == "1" else "debito"
+        tipo = "debito"
 
         while True:
             print(f"\n=== Nova transação ({tipo.upper()}) ===")
@@ -77,7 +71,7 @@ while True:
                 print("Opção inválida.")
                 continue
 
-            if tipo == "debito" and despesas_fixas:
+            if despesas_fixas:
                 print("\nDespesas fixas disponíveis:")
                 for nome, valor_fix in despesas_fixas.items():
                     print(f"- {nome} (Mzn{valor_fix:.2f})")
@@ -103,12 +97,12 @@ while True:
                 print("O valor deve ser maior que zero.")
                 continue
 
-            if tipo == "debito" and valor > conta["saldo"]:
+            if valor > conta["saldo"]:
                 print("Saldo insuficiente.")
                 continue
 
             data = datetime.now().strftime("%Y-%m-%d")
-            conta["saldo"] += valor if tipo == "credito" else -valor
+            conta["saldo"] -= valor
 
             conta["transacoes"].append({
                 "tipo": tipo,
